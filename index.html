@@ -1,16 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
-		<title>Avyaay's Portfolio</title>
-        <script src="https://cdn.tailwindcss.com"></script>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="description"
+			content="Avyaay is a student from India who enjoys coding, robotics, and math."
+		/>
+		<title>Avyaay | Student, Coder &amp; Robotics Enthusiast</title>
+		<script src="https://cdn.tailwindcss.com"></script>
 	</head>
-	<body class="text-center bg-blue-100">
-        <h1 class="text-blue-600 text-5xl font-bold">Hi, Im Avyaay</h1>
-		<p>Im 15 Years old, and I am a student taking part in Hack Club Phantom</p>
-        <h2 class="mt-8 ">About me</h2>
-        <p>I am a student from India, and I enjoy coding, robotics and math. I take part in USACO at the Platinum Division, I am also the captain of my School Robotics Team taking part in NRL and VEX-IQ Competitions.</p>
-        <img class= "w-64 rounded-lg shadow-lg mx-auto mt-4" src="https://th.bing.com/th/id/OVP.EJ65GsHqE1OVKihvlp2zPQHgFo?w=231&h=131&c=7&bgcl=e55d05&r=0&o=6&dpr=1.8&pid=13.1" alt="Avyaay Rathi giving a TedX Talk" width="600" />
-        <p class="mt-8">Sources:</p>
-        <a href="https://hackclub.com" class="text-pink-600 underline hover:text-pink-800">Hack Club</a>
+	<body class="min-h-screen bg-slate-950 px-5 py-12 text-slate-100 sm:px-8">
+		<main class="mx-auto max-w-4xl">
+			<header class="mb-12 flex items-center justify-between">
+				<a href="#" class="text-lg font-bold tracking-tight text-white" aria-label="Avyaay home">
+					avyaay<span class="text-cyan-400">.</span>
+				</a>
+				<a
+					href="https://hackclub.com"
+					class="rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-300 transition hover:border-cyan-400 hover:text-cyan-300"
+				>
+					Hack Club
+				</a>
+			</header>
+
+			<section class="grid items-center gap-10 sm:grid-cols-[1.2fr_0.8fr]">
+				<div>
+					<p class="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-cyan-400">
+						Student · India
+					</p>
+					<h1 class="text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">
+						Hi, I'm Avyaay.
+					</h1>
+					<p class="mt-5 max-w-xl text-lg leading-8 text-slate-300">
+						I'm 15 and taking part in Hack Club Phantom. I like making things with code,
+						working on robots, and figuring out math problems.
+					</p>
+				</div>
+
+				<figure class="mx-auto w-full max-w-xs">
+					<img
+						class="aspect-video w-full rounded-2xl object-cover shadow-2xl shadow-cyan-950/40"
+						src="https://th.bing.com/th/id/OVP.EJ65GsHqE1OVKihvlp2zPQHgFo?w=231&h=131&c=7&bgcl=e55d05&r=0&o=6&dpr=1.8&pid=13.1"
+						alt="Avyaay Rathi giving a TEDx talk"
+						width="600"
+						height="338"
+						loading="lazy"
+					/>
+					<figcaption class="mt-3 text-center text-sm text-slate-500">
+						A moment on stage
+					</figcaption>
+				</figure>
+			</section>
+
+			<section class="mt-16 border-t border-slate-800 pt-10">
+				<h2 class="text-2xl font-bold text-white">What I'm into</h2>
+
+				<div class="mt-8 grid gap-4 sm:grid-cols-2">
+					<article class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+						<p class="text-sm font-medium uppercase tracking-wider text-cyan-400">
+							Coding
+						</p>
+						<h3 class="mt-2 text-lg font-semibold text-white">USACO — Platinum Division</h3>
+						<p class="mt-2 text-sm leading-6 text-slate-400">
+							I compete in the Platinum Division.
+						</p>
+					</article>
+					<article class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+						<p class="text-sm font-medium uppercase tracking-wider text-cyan-400">
+							Robotics
+						</p>
+						<h3 class="mt-2 text-lg font-semibold text-white">School robotics team</h3>
+						<p class="mt-2 text-sm leading-6 text-slate-400">
+							I'm captain of my school's team. We compete in NRL and VEX IQ.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<footer class="mt-14 border-t border-slate-800 py-6 text-sm text-slate-500">
+				Made by Avyaay
+			</footer>
+		</main>
 	</body>
 </html>
