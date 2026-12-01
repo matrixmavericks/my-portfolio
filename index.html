@@ -1,237 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I'm Avyaay Rathi, a student from Pune. I build Refyn, captain my school robotics team, and do math for fun.">
-  <title>Avyaay Rathi | Personal Site</title>
+  <meta name="description" content="Avyaay Rathi on building Refyn, captaining Eagletrons #248, and calling school sports from the commentary desk.">
+  <title>Avyaay Rathi</title>
 
   <style>
     :root {
-      --paper: #faf8f2;
-      --ink: #222720;
-      --muted: #555c53;
-      --blue: #254dc5;
-      --line: #cfcec3;
+      --paper: #faf8f1;
+      --ink: #20261f;
+      --muted: #545d53;
+      --blue: #2948ae;
+      --line: #d2d3c5;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
+      max-width: 62rem;
+      margin: auto;
+      padding: 0 clamp(1.25rem, 5vw, 3rem);
       background: var(--paper);
       color: var(--ink);
-      font-family: "Segoe UI", Arial, sans-serif;
-      line-height: 1.6;
+      font: 1rem/1.6 "Inter", system-ui, sans-serif;
     }
 
-    header, main, footer {
-      width: min(920px, calc(100% - 40px));
-      margin-inline: auto;
-    }
+    a { color: var(--blue); text-underline-offset: 0.22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-    a { color: var(--blue); }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
-
-    header {
+    header, nav, footer {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 0.75rem 1.4rem;
     }
 
-    .logo {
+    header, footer { justify-content: space-between; padding: 1rem 0; }
+    header { border-bottom: 1px solid var(--line); }
+    nav, footer, figcaption { font-size: 0.9rem; }
+
+    .name {
       color: var(--ink);
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 750;
-      letter-spacing: -0.07em;
       text-decoration: none;
     }
 
-    .logo span { color: var(--blue); }
-
-    nav { display: flex; gap: 20px; }
-    nav a { color: var(--muted); font-size: 0.9rem; text-decoration: none; }
-
-    .intro {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      align-items: center;
-      gap: 48px;
-      padding: 76px 0 64px;
-    }
-
-    .location, figcaption, footer {
-      font-family: "Courier New", monospace;
-      font-size: 0.85rem;
-    }
-
-    .location { margin: 0 0 12px; color: var(--blue); }
+    .name span, h1 em { color: var(--blue); }
 
     h1, h2 {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 500;
-      letter-spacing: -0.055em;
-      line-height: 1.05;
+      font: 400 clamp(2.2rem, 5vw, 3.3rem)/1.05 "DM Serif Text", Georgia, serif;
+      letter-spacing: -0.045em;
     }
 
-    h1 { font-size: clamp(3.3rem, 7vw, 5.4rem); }
-    h2 { font-size: clamp(2.1rem, 4vw, 3rem); }
+    h1 { font-size: clamp(3.8rem, 8vw, 6rem); }
+    h3 { margin: 0; font-size: 1.13rem; line-height: 1.35; }
+    p { margin: 0.55rem 0 0; }
 
-    .bio {
-      max-width: 46ch;
-      margin: 20px 0 0;
-      color: var(--muted);
-      font-size: 1.1rem;
+    .hero, .feature, .grid { display: grid; gap: 2rem; }
+
+    .hero {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      padding: clamp(3rem, 8vw, 6rem) 0;
     }
+
+    .intro { max-width: 39ch; margin-top: 1rem; font-size: 1.12rem; }
 
     figure {
-      width: 100%;
-      max-width: 340px;
+      position: relative;
       margin: 0;
-      padding: 10px 10px 0;
+      padding: 0.55rem;
       background: white;
       border: 1px solid var(--line);
-      box-shadow: 5px 5px 0 #dddccd;
+      box-shadow: 4px 5px 0 #e3dfd2;
       transform: rotate(2deg);
     }
 
-    figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
+    figure::before {
+      content: "";
+      position: absolute;
+      top: -0.65rem;
+      left: 38%;
+      width: 24%;
+      height: 1.25rem;
+      background: #e9c76bbd;
+      transform: rotate(-5deg);
     }
 
-    figcaption { padding: 9px 3px 11px; color: var(--muted); }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 0.6rem 0.3rem 0.15rem; }
+    section[id] { scroll-margin-top: 1rem; }
 
-    .work {
-      padding: 36px 0 0;
-      border-top: 2px solid var(--ink);
+    .feature {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: center;
+      padding: clamp(1.4rem, 4vw, 2.5rem);
+      background: var(--blue);
+      color: white;
+      border-radius: 0.75rem;
     }
 
-    .work h2 { margin-bottom: 16px; }
-
-    .entry {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 28px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
+    .feature a {
+      display: inline-block;
+      margin-top: 1rem;
+      color: white;
+      font-weight: 650;
     }
 
-    .entry h3 { margin: 0; font-size: 1.15rem; }
-    .entry p { margin: 0; color: var(--muted); }
-    .entry a { text-underline-offset: 4px; }
-
-    .offscreen { max-width: 66ch; padding: 44px 0; }
-    .offscreen p { margin: 14px 0 0; color: var(--muted); }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 18px 0 28px;
-      color: var(--muted);
+    .note {
+      padding: 1.25rem;
+      background: #fff2b5;
+      color: var(--ink);
+      box-shadow: 3px 4px 0 #182e79;
+      transform: rotate(-1deg);
     }
 
-    @media (max-width: 650px) {
-      .intro { grid-template-columns: 1fr; gap: 30px; padding: 44px 0; }
-      figure { width: 85%; max-width: 310px; margin-left: 4px; }
-      .entry { grid-template-columns: 1fr; gap: 4px; }
-      nav { gap: 14px; }
+    .section { margin: 3.5rem 0; }
+
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem 2.6rem;
+      margin-top: 1.4rem;
+    }
+
+    .grid article { border-top: 1px solid var(--line); padding-top: 1rem; }
+    .grid p, .offscreen p { color: var(--muted); }
+
+    details { margin-top: 0.8rem; }
+    summary { color: var(--blue); cursor: pointer; font-weight: 600; }
+
+    .offscreen { max-width: 65ch; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); }
+
+    @media (max-width: 680px) {
+      .hero, .feature, .grid { grid-template-columns: 1fr; }
+      figure { width: min(95%, 24rem); justify-self: center; }
+      .feature { gap: 1.2rem; }
     }
   </style>
 </head>
 
 <body id="top">
   <header>
-    <a class="logo" href="#top" aria-label="Avyaay, back to top">avyaay<span>.</span></a>
+    <a class="name" href="#top" aria-label="Avyaay, home">avyaay<span>.</span></a>
+
     <nav aria-label="Main navigation">
-      <a href="#work">My work</a>
+      <a href="#refyn">Refyn</a>
+      <a href="#projects">Projects</a>
       <a href="#offscreen">Off-screen</a>
     </nav>
   </header>
 
   <main>
-    <section class="intro" aria-labelledby="hello">
+    <section class="hero">
       <div>
-        <p class="location">Pune, India</p>
-        <h1 id="hello">Hey, I’m Avyaay.</h1>
-        <p class="bio">
-          I’m Avyaay Rathi, a 15-year-old in Grade 10. I’m building Refyn,
-          captain my school’s robotics team, and do math problems for fun.
-          Right now I’m also taking part in Hack Club Phantom.
+        <h1>Hey, I’m <em>Avyaay.</em></h1>
+        <p class="intro">
+          I’m 15 and in Grade 10 in Pune, India. I spend a lot of time with two
+          robots. One competes for my school. The other lives in a browser,
+          wears a tiny graduation cap, and needs your help with maths.
         </p>
       </div>
 
       <figure>
         <img
-          src="https://th.bing.com/th/id/OVP.EJ65GsHqE1OVKihvlp2zPQHgFo?w=231&amp;h=131&amp;c=7&amp;bgcl=e55d05&amp;r=0&amp;o=6&amp;dpr=1.8&amp;pid=13.1"
-          alt="Avyaay speaking on the TEDx stage"
-          width="600"
-          height="338"
+          src="https://i.ytimg.com/vi_webp/pYVHoC2nkQM/maxresdefault.webp"
+          alt="Avyaay speaking on stage at TEDxMIS Pune Youth"
+          width="1280"
+          height="720"
         >
-        <figcaption>Me on stage at TEDx.</figcaption>
+        <figcaption>
+          Me at TEDxMIS Pune Youth.
+          <a href="https://www.youtube.com/watch?v=pYVHoC2nkQM">Watch The Drift System ↗</a>
+        </figcaption>
       </figure>
     </section>
 
-    <section class="work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">What I’m working on</h2>
-
-      <article class="entry">
-        <h3><a href="https://refyntech.us">Refyn ↗</a></h3>
+    <section class="feature" id="refyn">
+      <div>
+        <h2>Meet Echo.</h2>
         <p>
-          I’m building a tool that helps schools manage how students use AI.
-          One of my favorite parts is designing Echo, our little robot mascot.
-          He’s already got a professor outfit and a turkey costume.
+          Echo is the little robot in Refyn, an AI tutor I’m building for IB
+          students. You pick a topic, teach it to Echo, then see how Echo does
+          on a quiz. What would you tell it about photosynthesis if you knew
+          it had a test in five minutes?
         </p>
-      </article>
+        <a href="https://refyntech.us/demo">Try the Refyn demo ↗</a>
+      </div>
 
-      <article class="entry">
-        <h3>Eagletrons #248</h3>
+      <aside class="note">
+        <h3>Echo’s wardrobe</h3>
         <p>
-          I captain the robotics team at Mahindra International School Pune.
-          We compete in the National Robotics League and VEX IQ. I like
-          the moment when we finally get to put the robot on the field
-          and see how our idea holds up.
+          I design the outfits too. Professor Echo gets round gold glasses.
+          For Thanksgiving, I gave him a turkey tail and a slice of pumpkin pie.
+          Designing the pie was technically schoolwork-adjacent.
         </p>
-      </article>
-
-      <article class="entry">
-        <h3>Competitive programming</h3>
-        <p>
-          I compete in USACO’s Platinum Division. I also practice AMC math
-          problems. My favorite part of either one is finding the small
-          observation that makes a whole page of work unnecessary.
-        </p>
-      </article>
-
-      <article class="entry">
-        <h3>Teaching younger students</h3>
-        <p>
-          Two friends and I started a club for students in Grades 6–8
-          to try AI, machine learning, and cybersecurity. Teaching is a
-          pretty good test of whether I actually understand something.
-        </p>
-      </article>
+      </aside>
     </section>
 
-    <section class="offscreen" id="offscreen" aria-labelledby="offscreen-title">
-      <h2 id="offscreen-title">Away from the keyboard</h2>
+    <section class="section" id="projects">
+      <h2>What else I’m up to</h2>
+
+      <div class="grid">
+        <article>
+          <h3>Eagletrons #248</h3>
+          <p>
+            I captain the robotics team at Mahindra International School Pune.
+            We build and test robots for the National Robotics League and
+            VEX IQ. Look for #248 if you’re ever at a match.
+          </p>
+        </article>
+
+        <article>
+          <h3>A smarter recycling bin</h3>
+          <p>
+            For a school design project, I asked students about sorting their
+            rubbish. Almost everyone who answered had used the wrong bin.
+            My idea was a bin with clearer labels, a sensor, and a leaderboard
+            to make getting it right a little more fun.
+          </p>
+        </article>
+
+        <article>
+          <h3>Our middle school tech club</h3>
+          <p>
+            Two friends and I started a club for Grades 6–8. On Tuesdays we
+            had the STEAM lab for AI, machine learning, and cybersecurity.
+            Explaining a concept to a sixth grader is a pretty quick way to
+            find the bit you don’t understand yourself.
+          </p>
+        </article>
+
+        <article>
+          <h3>USACO &amp; maths</h3>
+          <p>
+            I compete in USACO’s Platinum division. For maths, I work through
+            old AMC 10 problems with the goal of qualifying for AIME.
+            Here’s a quick counting puzzle you can try in your head.
+          </p>
+
+          <details>
+            <summary>How many times do you write the digit 1 from 1 to 100?</summary>
+            <p>
+              <strong>21 times.</strong> Ten numbers have a 1 in the ones
+              place. Ten have a 1 in the tens place. The last one is in 100.
+              Counting 11 twice is exactly what you want here.
+            </p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section offscreen" id="offscreen">
+      <h2>Give me a mic.</h2>
       <p>
-        I play football and pickleball, and sometimes I’m the voice on the
-        livestream at school volleyball and basketball games. I also do
-        Model UN. Between chairing a committee and calling a close match,
-        the match gives me a lot less time to think of what to say next.
+        I commentate school volleyball and basketball. Volleyball gives you
+        about half a sentence before something else happens. After the match
+        I get to interview the players and ask what that last point looked
+        like from their side of the net.
+      </p>
+      <p>
+        I’ve also been on both sides of a Model UN committee, first as a
+        delegate and later as a chair. Away from the mic, I play football
+        and pickleball.
       </p>
     </section>
   </main>
 
   <footer>
-    Made by Avyaay · <a href="https://hackclub.com">Hack Club</a>
+    <span>Avyaay Rathi · Pune, India</span>
+    <a href="https://phantom.hackclub.com/">Made for Hack Club Phantom ↗</a>
   </footer>
 </body>
 </html>
