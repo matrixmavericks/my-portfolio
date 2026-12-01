@@ -1,86 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta
-			name="description"
-			content="Avyaay is a student from India who enjoys coding, robotics, and math."
-		/>
-		<title>Avyaay | Student, Coder &amp; Robotics Enthusiast</title>
-		<script src="https://cdn.tailwindcss.com"></script>
-	</head>
-	<body class="min-h-screen bg-slate-950 px-5 py-12 text-slate-100 sm:px-8">
-		<main class="mx-auto max-w-4xl">
-			<header class="mb-12 flex items-center justify-between">
-				<a href="#" class="text-lg font-bold tracking-tight text-white" aria-label="Avyaay home">
-					avyaay<span class="text-cyan-400">.</span>
-				</a>
-				<a
-					href="https://hackclub.com"
-					class="rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-300 transition hover:border-cyan-400 hover:text-cyan-300"
-				>
-					Hack Club
-				</a>
-			</header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I'm Avyaay Rathi, a student from Pune. I build Refyn, captain my school robotics team, and do math for fun.">
+  <title>Avyaay Rathi | Personal Site</title>
 
-			<section class="grid items-center gap-10 sm:grid-cols-[1.2fr_0.8fr]">
-				<div>
-					<p class="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-cyan-400">
-						Student · India
-					</p>
-					<h1 class="text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">
-						Hi, I'm Avyaay.
-					</h1>
-					<p class="mt-5 max-w-xl text-lg leading-8 text-slate-300">
-						I'm 15 and taking part in Hack Club Phantom. I like making things with code,
-						working on robots, and figuring out math problems.
-					</p>
-				</div>
+  <style>
+    :root {
+      --paper: #faf8f2;
+      --ink: #222720;
+      --muted: #555c53;
+      --blue: #254dc5;
+      --line: #cfcec3;
+    }
 
-				<figure class="mx-auto w-full max-w-xs">
-					<img
-						class="aspect-video w-full rounded-2xl object-cover shadow-2xl shadow-cyan-950/40"
-						src="https://th.bing.com/th/id/OVP.EJ65GsHqE1OVKihvlp2zPQHgFo?w=231&h=131&c=7&bgcl=e55d05&r=0&o=6&dpr=1.8&pid=13.1"
-						alt="Avyaay Rathi giving a TEDx talk"
-						width="600"
-						height="338"
-						loading="lazy"
-					/>
-					<figcaption class="mt-3 text-center text-sm text-slate-500">
-						A moment on stage
-					</figcaption>
-				</figure>
-			</section>
+    * { box-sizing: border-box; }
 
-			<section class="mt-16 border-t border-slate-800 pt-10">
-				<h2 class="text-2xl font-bold text-white">What I'm into</h2>
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
 
-				<div class="mt-8 grid gap-4 sm:grid-cols-2">
-					<article class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
-						<p class="text-sm font-medium uppercase tracking-wider text-cyan-400">
-							Coding
-						</p>
-						<h3 class="mt-2 text-lg font-semibold text-white">USACO - Platinum Division</h3>
-						<p class="mt-2 text-sm leading-6 text-slate-400">
-							I compete in the Platinum Division.
-						</p>
-					</article>
-					<article class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
-						<p class="text-sm font-medium uppercase tracking-wider text-cyan-400">
-							Robotics
-						</p>
-						<h3 class="mt-2 text-lg font-semibold text-white">School robotics team</h3>
-						<p class="mt-2 text-sm leading-6 text-slate-400">
-							I'm captain of my school's team. We compete in NRL and VEX IQ.
-						</p>
-					</article>
-				</div>
-			</section>
+    header, main, footer {
+      width: min(920px, calc(100% - 40px));
+      margin-inline: auto;
+    }
 
-			<footer class="mt-14 border-t border-slate-800 py-6 text-sm text-slate-500">
-				Made by Avyaay
-			</footer>
-		</main>
-	</body>
+    a { color: var(--blue); }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      color: var(--ink);
+      font-size: 1.4rem;
+      font-weight: 750;
+      letter-spacing: -0.07em;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--blue); }
+
+    nav { display: flex; gap: 20px; }
+    nav a { color: var(--muted); font-size: 0.9rem; text-decoration: none; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      align-items: center;
+      gap: 48px;
+      padding: 76px 0 64px;
+    }
+
+    .location, figcaption, footer {
+      font-family: "Courier New", monospace;
+      font-size: 0.85rem;
+    }
+
+    .location { margin: 0 0 12px; color: var(--blue); }
+
+    h1, h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+    }
+
+    h1 { font-size: clamp(3.3rem, 7vw, 5.4rem); }
+    h2 { font-size: clamp(2.1rem, 4vw, 3rem); }
+
+    .bio {
+      max-width: 46ch;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    figure {
+      width: 100%;
+      max-width: 340px;
+      margin: 0;
+      padding: 10px 10px 0;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 5px 5px 0 #dddccd;
+      transform: rotate(2deg);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    figcaption { padding: 9px 3px 11px; color: var(--muted); }
+
+    .work {
+      padding: 36px 0 0;
+      border-top: 2px solid var(--ink);
+    }
+
+    .work h2 { margin-bottom: 16px; }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 28px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .entry h3 { margin: 0; font-size: 1.15rem; }
+    .entry p { margin: 0; color: var(--muted); }
+    .entry a { text-underline-offset: 4px; }
+
+    .offscreen { max-width: 66ch; padding: 44px 0; }
+    .offscreen p { margin: 14px 0 0; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 0 28px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 650px) {
+      .intro { grid-template-columns: 1fr; gap: 30px; padding: 44px 0; }
+      figure { width: 85%; max-width: 310px; margin-left: 4px; }
+      .entry { grid-template-columns: 1fr; gap: 4px; }
+      nav { gap: 14px; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header>
+    <a class="logo" href="#top" aria-label="Avyaay, back to top">avyaay<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#work">My work</a>
+      <a href="#offscreen">Off-screen</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="hello">
+      <div>
+        <p class="location">Pune, India</p>
+        <h1 id="hello">Hey, I’m Avyaay.</h1>
+        <p class="bio">
+          I’m Avyaay Rathi, a 15-year-old in Grade 10. I’m building Refyn,
+          captain my school’s robotics team, and do math problems for fun.
+          Right now I’m also taking part in Hack Club Phantom.
+        </p>
+      </div>
+
+      <figure>
+        <img
+          src="https://th.bing.com/th/id/OVP.EJ65GsHqE1OVKihvlp2zPQHgFo?w=231&amp;h=131&amp;c=7&amp;bgcl=e55d05&amp;r=0&amp;o=6&amp;dpr=1.8&amp;pid=13.1"
+          alt="Avyaay speaking on the TEDx stage"
+          width="600"
+          height="338"
+        >
+        <figcaption>Me on stage at TEDx.</figcaption>
+      </figure>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">What I’m working on</h2>
+
+      <article class="entry">
+        <h3><a href="https://refyntech.us">Refyn ↗</a></h3>
+        <p>
+          I’m building a tool that helps schools manage how students use AI.
+          One of my favorite parts is designing Echo, our little robot mascot.
+          He’s already got a professor outfit and a turkey costume.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Eagletrons #248</h3>
+        <p>
+          I captain the robotics team at Mahindra International School Pune.
+          We compete in the National Robotics League and VEX IQ. I like
+          the moment when we finally get to put the robot on the field
+          and see how our idea holds up.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Competitive programming</h3>
+        <p>
+          I compete in USACO’s Platinum Division. I also practice AMC math
+          problems. My favorite part of either one is finding the small
+          observation that makes a whole page of work unnecessary.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Teaching younger students</h3>
+        <p>
+          Two friends and I started a club for students in Grades 6–8
+          to try AI, machine learning, and cybersecurity. Teaching is a
+          pretty good test of whether I actually understand something.
+        </p>
+      </article>
+    </section>
+
+    <section class="offscreen" id="offscreen" aria-labelledby="offscreen-title">
+      <h2 id="offscreen-title">Away from the keyboard</h2>
+      <p>
+        I play football and pickleball, and sometimes I’m the voice on the
+        livestream at school volleyball and basketball games. I also do
+        Model UN. Between chairing a committee and calling a close match,
+        the match gives me a lot less time to think of what to say next.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Made by Avyaay · <a href="https://hackclub.com">Hack Club</a>
+  </footer>
+</body>
 </html>
