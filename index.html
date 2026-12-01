@@ -1,293 +1,326 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Avyaay Rathi’s personal page. Robots, maths, and the occasional volleyball match in Pune.">
+  <meta name="description" content="Avyaay Rathi’s corner of the web. Building Refyn, hunting exoplanets, and calling volleyball games in Pune.">
   <title>Avyaay Rathi</title>
 
   <style>
     :root {
-      --paper: #faf7ef;
-      --ink: #24291f;
-      --muted: #565c52;
-      --red: #a73221;
-      --line: #c9c8b9;
+      --ink: #182f43;
+      --muted: #485c67;
+      --paper: #fbf9f3;
+      --sky: #dcebf2;
+      --yellow: #ffe594;
+      --line: #b7c4c6;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      max-width: 68rem;
-      margin: auto;
-      padding: 0 clamp(1.2rem, 5vw, 4rem);
+      margin: 0;
       background: var(--paper);
       color: var(--ink);
       font: 1rem/1.6 "Inter", system-ui, sans-serif;
     }
 
+    .wrap { width: min(67rem, 90%); margin-inline: auto; }
     a { color: inherit; text-underline-offset: .22em; }
-    a:hover, summary:hover { color: var(--red); }
-    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #b74710; outline-offset: 4px; }
 
-    header, nav, footer {
+    .cover { background: var(--sky); border-bottom: 1px solid var(--ink); }
+
+    header, nav, footer, .actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: .7rem 1.3rem;
     }
 
-    header, footer { justify-content: space-between; padding: 1rem 0; }
-    header { border-bottom: 1px solid var(--line); }
-    .home { font: bold italic 1.6rem Georgia, serif; text-decoration: none; }
-    nav, footer, .caption { font-size: .875rem; }
+    header, footer { justify-content: space-between; padding-block: 1.2rem; }
+    header { border-bottom: 1px solid var(--ink); }
+    nav, footer, figcaption { font-size: .9rem; }
+    .signature { font: bold italic 1.6rem Georgia, serif; text-decoration: none; }
     nav a { text-decoration: none; }
     nav a:hover { text-decoration: underline; }
 
     h1, h2, h3, p, figure { margin: 0; }
-    h1, h2, h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+    h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+    h1 { font-size: clamp(4.2rem, 9vw, 8rem); line-height: .9; letter-spacing: -.065em; }
+    h2 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1; letter-spacing: -.05em; }
+    h3 { font-size: 1.1rem; line-height: 1.3; }
 
-    h1 {
-      font-size: clamp(4rem, 9vw, 7.6rem);
-      line-height: .88;
-      letter-spacing: -.065em;
-    }
-
-    h1 em { color: var(--red); }
-
-    h2 {
-      font-size: clamp(2.35rem, 5vw, 3.8rem);
-      line-height: 1.06;
-      letter-spacing: -.055em;
-    }
-
-    h3 { font-size: 1.65rem; line-height: 1.15; letter-spacing: -.035em; }
-
-    .hero, .feature, .pair {
+    .hero, .feature, .notebook {
       display: grid;
       align-items: center;
-      gap: clamp(2rem, 5vw, 4rem);
+      gap: clamp(2rem, 5vw, 4.5rem);
     }
 
     .hero {
-      grid-template-columns: 1.15fr 1fr;
-      padding: clamp(3rem, 7vw, 6rem) 0;
+      grid-template-columns: 1.1fr 1fr;
+      padding-block: clamp(3rem, 7vw, 6rem);
     }
 
-    .intro { max-width: 38ch; margin-top: 1.4rem; font-size: 1.12rem; }
+    .intro { max-width: 39ch; margin: 1.35rem 0; font-size: 1.12rem; }
 
-    .photo {
-      padding: .5rem;
-      background: #fff;
-      border: 1px solid var(--line);
+    .button {
+      display: inline-block;
+      padding: .62rem 1.05rem;
+      background: var(--ink);
+      color: white;
+      border-radius: .3rem;
+      text-decoration: none;
+      font-weight: 650;
+    }
+
+    .button:hover { background: #304e64; }
+
+    .print {
+      padding: .6rem;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      box-shadow: 5px 6px 0 #acc2cc;
       transform: rotate(2deg);
     }
 
-    .photo img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
-    .caption { padding: .65rem .3rem .2rem; line-height: 1.4; }
+    .print img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16/9;
+      display: block;
+      background: #24394a;
+      color: white;
+    }
+
+    .print figcaption { padding: .6rem .2rem .15rem; }
+    section[id] { scroll-margin-top: 1.25rem; }
+    .section { margin-block: clamp(3rem, 6vw, 5rem); }
 
     .feature {
-      grid-template-columns: 1fr 11rem;
-      padding: clamp(1.5rem, 4vw, 3rem);
-      border-radius: 4px;
-      background: #203c37;
-      color: #fffaf0;
+      grid-template-columns: 1.25fr 1fr;
+      border: 1px solid var(--ink);
+      gap: 0;
+      align-items: stretch;
     }
 
-    .feature p { max-width: 51ch; margin: .8rem 0 1rem; }
-    .feature a:hover { color: #f5ce82; }
+    .feature-copy, .example { padding: clamp(1.4rem, 4vw, 2.8rem); }
+    .feature-copy { background: var(--ink); color: var(--paper); }
+    .feature-copy p { margin: 1rem 0; max-width: 48ch; }
+    .feature-copy .demo { color: var(--yellow); font-weight: 650; }
 
-    /* A little Echo doodle made from three shapes. */
-    .echo {
-      position: relative;
-      width: 8rem;
-      height: 6.5rem;
-      margin: 2rem auto 0;
+    .example {
+      display: grid;
+      align-content: center;
+      gap: .8rem;
+      background-color: #fff2c8;
+      background-image: linear-gradient(#e4d49d 1px, transparent 1px);
+      background-size: 100% 1.9rem;
     }
 
-    .antenna {
-      position: absolute;
-      top: -1.6rem;
-      left: 60%;
-      height: 2rem;
-      border-left: 5px solid #f1be68;
-      transform: rotate(15deg);
+    .example h3 { font: italic 1.65rem Georgia, serif; }
+    .example p { max-width: 36ch; }
+    details { margin-top: .35rem; }
+    summary { cursor: pointer; font-weight: 650; }
+    details p { margin-top: .5rem; }
+
+    .notebook { grid-template-columns: 1fr 2fr; align-items: start; }
+
+    .entries article, .school article {
+      padding-block: 1.1rem;
+      border-top: 1px solid var(--line);
     }
 
-    .antenna::before {
-      content: "";
-      position: absolute;
-      top: -.25rem;
-      left: -.65rem;
-      width: 1rem;
-      height: 1rem;
-      border-radius: 50%;
-      background: #f1be68;
-    }
+    .entries p, .school p, .mic p { margin-top: .5rem; color: var(--muted); }
+    .entries article:first-child, .school article { border-color: var(--ink); }
+    .entries h3 a { text-decoration-color: var(--line); }
 
-    .visor {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      border: .7rem solid #cddfcb;
-      border-radius: 42% 42% 36% 36%;
-      background: #152727;
-      transform: rotate(6deg);
-    }
-
-    .visor::before, .visor::after {
-      content: "";
-      width: .75rem;
-      height: 1.1rem;
-      border-radius: 50%;
-      background: #f1be68;
-    }
-
-    .sketch figcaption {
-      margin-top: .7rem;
-      color: #e3e9db;
-      text-align: center;
-      font: italic 1rem Georgia, serif;
-    }
-
-    .section { margin: clamp(3rem, 7vw, 5rem) 0; scroll-margin-top: 1rem; }
-
-    .pair {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
-      gap: 1.6rem 3rem;
+    .school {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .5rem 2.5rem;
       margin-top: 1.5rem;
     }
 
-    .pair article { border-top: 1px solid var(--line); padding-top: 1rem; }
-    article p, .mic p { margin-top: .6rem; color: var(--muted); }
-    .number { color: var(--red); font-style: italic; white-space: nowrap; }
+    .mic { background: var(--sky); padding: clamp(1.5rem, 4vw, 3rem); }
+    .mic p { max-width: 66ch; }
+    footer { border-top: 1px solid var(--ink); }
 
-    details { margin-top: 1rem; }
-    summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
-
-    .mic {
-      border-left: 3px solid var(--red);
-      padding-left: min(4vw, 2rem);
-      max-width: 65ch;
-    }
-
-    footer { border-top: 1px solid var(--line); color: var(--muted); }
-
-    @media (max-width: 680px) {
-      .hero, .pair { grid-template-columns: 1fr; }
-      .photo { width: min(96%, 24rem); }
-      .feature { grid-template-columns: 1fr; gap: .5rem; }
-      .sketch { justify-self: start; }
+    @media (max-width: 700px) {
+      .hero, .feature, .notebook, .school { grid-template-columns: 1fr; }
+      .print { width: min(96%, 29rem); justify-self: center; }
+      .notebook { gap: 1.3rem; }
+      .school { gap: 0; }
     }
   </style>
 </head>
 
 <body id="top">
-  <header>
-    <a class="home" href="#top" aria-label="Avyaay Rathi, home">ar.</a>
+  <div class="cover">
+    <header class="wrap">
+      <a class="signature" href="#top" aria-label="Avyaay Rathi, home">ar.</a>
+      <nav aria-label="Main navigation">
+        <a href="#refyn">Refyn</a>
+        <a href="#research">Research</a>
+        <a href="#school">After school</a>
+        <a href="#mic">On the mic</a>
+      </nav>
+    </header>
 
-    <nav aria-label="Main navigation">
-      <a href="#refyn">Refyn</a>
-      <a href="#projects">Projects</a>
-      <a href="#mic">On the mic</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" aria-labelledby="name">
+    <section class="hero wrap" aria-labelledby="name">
       <div>
-        <h1 id="name">Avyaay<br><em>Rathi.</em></h1>
+        <h1 id="name">Avyaay <em>Rathi.</em></h1>
         <p class="intro">
-          Hey, I’m a Grade 10 student from Pune. I’m 15, I captain a robotics
-          team, and I’m building a little robot you can teach maths to.
-          You might also hear me on the school volleyball livestream.
+          Hey, I’m 15 and in Grade 10 in Pune. I build robots, write Python,
+          and sometimes borrow the school commentary mic. Lately I’ve been figuring
+          out how to tell if a dip in starlight is actually a planet.
         </p>
+        <div class="actions">
+          <a class="button" href="#research">Explore my projects ↓</a>
+          <a href="https://devpost.com/avyaay-online">My Devpost ↗</a>
+        </div>
       </div>
 
-      <figure class="photo">
-        <img
-          src="https://i.ytimg.com/vi_webp/pYVHoC2nkQM/maxresdefault.webp"
-          width="1280"
-          height="720"
-          alt="Me on stage at TEDxMIS Pune Youth"
-        >
-        <figcaption class="caption">
-          My TEDx talk,
-          <a href="https://www.youtube.com/watch?v=pYVHoC2nkQM"><i>The Drift System</i> ↗</a>
+      <figure class="print">
+        <a href="https://www.youtube.com/watch?v=pYVHoC2nkQM">
+          <img
+            src="https://i.ytimg.com/vi_webp/pYVHoC2nkQM/maxresdefault.webp"
+            width="1280"
+            height="720"
+            alt="Watch my TEDx talk, The Drift System"
+          >
+        </a>
+        <figcaption>
+          <i>The Drift System</i> · TEDxMIS Pune Youth, September 2026
         </figcaption>
       </figure>
     </section>
+  </div>
 
-    <section class="feature" id="refyn" aria-labelledby="echo-title">
-      <div>
-        <h2 id="echo-title">I made Echo take the quiz.</h2>
+  <main class="wrap">
+    <section class="section feature" id="refyn" aria-labelledby="refyn-title">
+      <div class="feature-copy">
+        <h2 id="refyn-title">Refyn, and a robot called Echo.</h2>
         <p>
-          In Refyn, the AI tutor I’m building for IB students, you teach a
-          topic to Echo. Then Echo takes a quiz using your explanation.
-          If it gets a question wrong, you get to go back and figure out
-          what you left out.
+          I founded Refyn because an explanation can make perfect sense right up
+          until someone asks you to give it yourself. In our IB tutor, you teach
+          Echo a topic. Then Echo takes the quiz.
         </p>
-        <a href="https://refyntech.us/demo">Teach Echo something ↗</a>
+        <a class="demo" href="https://refyntech.us/demo">Try teaching Echo ↗</a>
+        <p>
+          Our earlier project, AI Conditioner, made the 2026 Conrad Challenge’s
+          <a href="https://conrad.spacecenter.org/2026-innovation-summit-finalists/">alternate finalist list</a>
+          in Cyber-Technology &amp; Security.
+        </p>
       </div>
 
-      <figure class="sketch">
-        <div class="echo" aria-hidden="true">
-          <span class="antenna"></span>
-          <span class="visor"></span>
-        </div>
-        <figcaption>A doodle of Echo</figcaption>
-      </figure>
+      <aside class="example" aria-label="An example of teaching Echo">
+        <h3>Try it on paper</h3>
+        <p>
+          Suppose you tell Echo, “A square has four equal sides.” Then you draw
+          a diamond with four equal sides. Does Echo know enough to tell if it’s a square?
+        </p>
+        <details>
+          <summary>What did we leave out?</summary>
+          <p>
+            The angles. A square also needs four right angles. Turn a square
+            on its corner and it still counts.
+          </p>
+        </details>
+      </aside>
     </section>
 
-    <section class="section" id="projects">
+    <section class="section notebook" id="research">
+      <h2>Research<br><em>notebook.</em></h2>
+
+      <div class="entries">
+        <article>
+          <h3>
+            <a href="https://devpost.com/software/hunting-exoplanets-with-machine-learning">Hunting exoplanets with Kepler data ↗</a>
+          </h3>
+          <p>
+            I trained a model to sort NASA signals into confirmed planets, candidates,
+            and false positives. The sneakiest part was catching columns that gave
+            away the answer. This won first place in the India High School Exoplanet Data Challenge.
+          </p>
+        </article>
+
+        <article>
+          <h3>
+            <a href="https://www.ijert.org/carbon-capture-and-synthetic-e-fuels-a-quantitative-chemical-and-computational-study-of-e-kerosene-as-a-sustainable-aviation-fuel-ijertv15is050720">Can you make cleaner jet fuel? ↗</a>
+          </h3>
+          <p>
+            I wrote a Python simulation of synthetic kerosene production and ran it
+            with six different electricity supplies to compare cost and emissions.
+            IJERT published my paper in May 2026.
+          </p>
+        </article>
+
+        <article>
+          <h3>
+            <a href="https://devpost.com/software/ai-in-astrophysics-simulations-gravitational-wave-modeling">Gravitational waves in noisy data ↗</a>
+          </h3>
+          <p>
+            I looked into how neural networks find the faint signal from merging
+            black holes in detector noise. My write-up earned an honourable mention
+            at Eurekathon 2025.
+          </p>
+        </article>
+
+        <article>
+          <h3><a href="https://www.ted.com/tedx/events/68546">Nelo OS ↗</a></h3>
+          <p>
+            I lead an offline-first education project for students in rural Maharashtra.
+            The design question is what a student can still do when the internet
+            drops halfway through a lesson.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="school">
       <h2>After school</h2>
 
-      <div class="pair">
+      <div class="school">
         <article>
-          <h3>Eagletrons <span class="number">#248</span></h3>
+          <h3>Eagletrons #248</h3>
           <p>
-            That’s our team number at Mahindra International School Pune.
-            I captain the team. We design, build, and test robots for the
-            National Robotics League and VEX IQ.
+            I captain the robotics team at Mahindra International School Pune.
+            We build and test robots for the National Robotics League and VEX IQ.
           </p>
         </article>
 
         <article>
           <h3>Tuesdays in the STEAM lab</h3>
           <p>
-            Two friends and I started an eight-week tech club for Grades 6–8.
-            We had 21 spots, a lab on Tuesdays, and three things we wanted to
-            teach: AI, machine learning, and cybersecurity.
+            Two friends and I put together an eight-week AI, machine learning, and
+            cybersecurity club for Grades 6–8. We had 21 spots and the lab on Tuesdays.
           </p>
         </article>
 
         <article>
           <h3>The recycling bin idea</h3>
           <p>
-            For my Grade 9 design project, I asked people at school if they’d
-            ever put rubbish in the wrong bin. 91.7% of the people who answered
-            said yes. I sketched a bin with clearer labels, a sensor, and a
-            leaderboard to give people a reason to stop and check.
+            In my Grade 9 survey, 91.7% of respondents said they’d used the wrong bin.
+            I sketched a version with clearer labels, a sensor, and a leaderboard.
           </p>
         </article>
 
         <article>
-          <h3>One for the maths people</h3>
+          <h3>Competitive coding &amp; maths</h3>
           <p>
-            I compete in USACO Platinum and work through old AMC 10 papers.
-            Qualifying for AIME is the goal. In the meantime, try this one:
-            write every number from 1 to 100. How many times did you write a 1?
+            I won silver at the
+            <a href="https://pune.indusschool.com/wp-content/uploads/2024/02/Principal%E2%80%B2s-Newsletter-November-2023.pdf#page=6">2023 iCode Global Hackathon</a>.
+            Now I compete in USACO Platinum and practise old AMC 10 problems. My goal is AIME.
           </p>
           <details>
-            <summary>My answer</summary>
-            <p>
-              <strong>21.</strong> Ten in the ones column, ten in the tens
-              column, and one in 100. The two 1s in 11 both count.
-            </p>
+            <summary>A quick counting puzzle</summary>
+            <p>Write the numbers from 1 to 100. How many times did you write the digit 1?</p>
+            <details>
+              <summary>Show my answer</summary>
+              <p>21. Ten in the ones column, ten in the tens column, and one more in 100.</p>
+            </details>
           </details>
         </article>
       </div>
@@ -296,22 +329,25 @@
     <section class="section mic" id="mic">
       <h2>On the mic</h2>
       <p>
-        At our school tournaments I call middle school basketball and high
-        school volleyball, then interview players after the match. One question
-        I like for a captain is “What did you see from the court that we
-        missed from the commentary desk?”
+        At 14, I went on <a href="https://www.youtube.com/watch?v=AEUZ50qp4yw">ChatEDU</a>
+        to talk to Matt Mervis about building Refyn with friends. My
+        <a href="https://www.youtube.com/watch?v=pYVHoC2nkQM">TEDx talk</a> was about
+        something else entirely: the little choices you make so often you stop noticing them.
       </p>
       <p>
-        I also do Model UN. I’ve represented Romania in DISEC and chaired a
-        mock UN Human Rights Council. On quieter afternoons I play football
-        or pickleball.
+        At school I call basketball and volleyball, then interview players after
+        the match. I’ve also represented Romania in Model UN and chaired a mock
+        UN Human Rights Council. I play football and pickleball myself. My first
+        international pickleball tournament was the
+        <a href="https://pune.indusschool.com/wp-content/uploads/2024/03/Principal%E2%80%B2s-Newsletter-February-2024.pdf#page=9">Indian Open in Mumbai</a>.
       </p>
     </section>
   </main>
 
-  <footer>
+  <footer class="wrap">
     <span>Avyaay Rathi · Pune, India</span>
-    <a href="https://phantom.hackclub.com/">Made for Hack Club Phantom ↗</a>
+    <a href="https://phantom.hackclub.com/">Hack Club Phantom ↗</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>
